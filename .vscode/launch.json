@@ -2,6 +2,13 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "type": "java",
+      "name": "RestaurantApp",
+      "request": "launch",
+      "mainClass": "RestaurantApp",
+      "projectName": "demo_a516cd1b"
+    },
+    {
       "name": "C/C++ Runner: Debug Session",
       "type": "cppdbg",
       "request": "launch",
