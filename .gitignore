@@ -4,3 +4,5 @@ dna_bridge
 dna_bridge.exe
 .env
 .env.*
+web/dna_module.js
+web/dna_module.wasm

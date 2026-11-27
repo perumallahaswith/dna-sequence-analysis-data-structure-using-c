@@ -2,6 +2,8 @@
 
 An interactive DNA sequence workspace powered by a C data structures project. Explore sequence composition, search for patterns, compare sequences, and discover recurring k-mers through a local web interface.
 
+**[Open the live DNA Studio](https://perumallahaswith.github.io/dna-sequence-analysis-data-structure-using-c/)** — no installation needed.
+
 > An educational data structures project. It is not a clinical, diagnostic, or validated bioinformatics tool.
 
 ## Explore a sequence
@@ -18,27 +20,25 @@ The original C console application also includes trie-based prefix search and a 
 
 ```text
 Browser interface (HTML / CSS / JavaScript)
-        │  POST /api/analyze
-        ▼
-Python local HTTP server (validation and process management)
         │
         ▼
-C bridge → original C data structures and algorithms
+C compiled to WebAssembly → original data structures and algorithms
 ```
 
-Each web request starts a local C process; entered sequences are not stored by the app. The web interface is served on loopback for local use. Google Fonts are loaded remotely when available, with local font fallbacks. Do not expose the development server to the internet.
+The published application runs the analysis in your browser. Entered sequences are not sent to an analysis server or stored by the app. Google Fonts are loaded remotely when available, with local font fallbacks.
 
 ## Run locally
 
-Requirements: Python 3 and a GCC compiler available on your `PATH`. No Python packages or npm installation are required.
+To build the browser version locally, install the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html) and activate it in your terminal. Python 3 provides a simple local web server.
 
 ```bash
 git clone https://github.com/perumallahaswith/dna-sequence-analysis-data-structure-using-c.git
 cd dna-sequence-analysis-data-structure-using-c
-python server.py
+emcc web/wasm_adapter.c --no-entry -O2 -sMODULARIZE=1 -sEXPORT_NAME=createDnaModule -sEXPORTED_FUNCTIONS=_analyze,_malloc,_free -sEXPORTED_RUNTIME_METHODS=ccall -sALLOW_MEMORY_GROWTH=1 -o web/dna_module.js
+python -m http.server 8765 --directory web
 ```
 
-Open **http://127.0.0.1:8765**. On startup, the server compiles the C bridge when needed. Stop it with `Ctrl+C`. If port 8765 is in use, set `DNA_STUDIO_PORT` before launching.
+Open **http://127.0.0.1:8765**. Stop the server with `Ctrl+C`. Opening the HTML directly as a file is not supported; the browser must load the WebAssembly file over HTTP.
 
 The sequence and optional pattern/comparison accept A, C, G and T, case-insensitively, up to 255 bases each. Whitespace is removed. Choose a k-mer length from 1 to 15 that does not exceed the sequence length. Click **Load example** to try the interface.
 
@@ -56,16 +56,19 @@ On Windows, run `dna_console.exe` instead. The original console accepts up to 20
 | Path | Purpose |
 | --- | --- |
 | `DS_PROJECT_3SEM.c` | Original console application and C algorithms |
-| `dna_bridge.c` | JSON adapter reusing the C implementation |
-| `server.py` | Local HTTP server and input validation |
-| `web/` | Responsive DNA analysis interface |
-| `tests/` | Integration checks for the web API and C bridge |
+| `web/wasm_adapter.c` | WebAssembly adapter reusing the original C implementation |
+| `web/` | Responsive browser interface |
+| `.github/workflows/pages.yml` | Builds and tests WebAssembly and deploys GitHub Pages |
+| `dna_bridge.c`, `server.py` | Optional original local HTTP and C bridge implementation |
+| `tests/` | WebAssembly and local API integration checks |
 
 ## Test
 
 ```bash
-python -m unittest discover -s tests -v
+node tests/test_wasm.cjs
 ```
+
+Build the WebAssembly module first using the command above. To test the optional Python/C server as well, install GCC and run `python -m unittest discover -s tests -v`.
 
 ## Author
 
