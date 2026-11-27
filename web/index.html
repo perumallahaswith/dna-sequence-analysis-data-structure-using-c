@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d22"><title>DNA Studio — Sequence analysis, beautifully simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar wrap">
+  <a class="brand" href="#top"><span class="brand-mark">✳</span><span>helix<span class="brand-light">lab</span><small>DNA STUDIO</small></span></a>
+  <nav aria-label="Main navigation"><a href="#workspace">Workspace</a><a href="#methods">How it works</a><a class="github" href="https://github.com/perumallahaswith/dna-sequence-analysis-data-structure-using-c" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></nav>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> THE SEQUENCE WORKSPACE <span class="eyebrow-line"></span> V 1.0</div>
+      <h1>See the story<br>in your <span>sequence.</span></h1>
+      <p>Explore DNA, uncover patterns, and make sense of every base — all in one thoughtfully designed workspace.</p>
+      <div class="hero-actions"><a href="#workspace" class="button primary">Start exploring <span>↗</span></a><a href="#methods" class="text-link">Explore the science <span>↓</span></a></div>
+      <div class="hero-note"><span class="stacked-dots"><i></i><i></i><i></i></span> BUILT WITH C &amp; DATA STRUCTURES <span class="note-sep">/</span> LOCAL ANALYSIS</div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-label label-top">A &nbsp; T &nbsp; C &nbsp; G <span>✳</span></div><div class="helix" id="helix"></div><div class="art-label label-bottom"><span class="live-dot"></span> THE BUILDING BLOCKS OF LIFE</div><div class="art-plus">✧</div></div>
+  </section>
+  <section id="workspace" class="workspace wrap"><div class="section-heading"><div><div class="eyebrow"><span class="number">01 /</span> THE WORKSPACE</div><h2>Let's decode something<span>.</span></h2><p>Enter a DNA sequence and let the data tell its story.</p></div><div class="status-pill"><span class="live-dot"></span> C ENGINE CONNECTED LOCALLY</div></div>
+    <div class="workspace-grid"><form id="analyze-form" class="panel input-panel">
+      <div class="panel-heading"><div><span class="icon-box">⌁</span><div><h3>Your sequence</h3><p>The starting point for your analysis.</p></div></div><span class="step-tag">INPUT / 01</span></div>
+      <div class="field-title"><label for="sequence">DNA SEQUENCE <span>REQUIRED</span></label><button type="button" class="example" id="example">✦ &nbsp; Load example</button></div>
+      <div class="sequence-box"><textarea id="sequence" name="sequence" placeholder="Paste or type a sequence here...&#10;e.g. ATGCGTACGATCGATC" maxlength="300" spellcheck="false" required></textarea><div class="sequence-footer"><span><i class="base a">A</i><i class="base c">C</i><i class="base g">G</i><i class="base t">T</i> &nbsp; ACCEPTED BASES</span><span><b id="count">0</b> / 255</span></div></div>
+      <div class="field-grid"><div><label for="pattern">FIND A PATTERN <span>OPTIONAL</span></label><input id="pattern" maxlength="255" placeholder="e.g. ATCG" autocomplete="off"><small>KMP search, including overlapping matches.</small></div><div><label for="k">K-MER LENGTH</label><div class="select-wrap"><select id="k"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></div><small>Find the most frequent subsequences.</small></div></div>
+      <div class="compare-field"><label for="compare">COMPARE WITH <span>OPTIONAL</span></label><input id="compare" maxlength="255" placeholder="Enter a second DNA sequence" autocomplete="off"><small>Uses position-by-position difference; lower is more similar.</small></div>
+      <p class="error" id="error" role="alert" hidden></p><button class="button primary analyze" type="submit"><span>Analyze sequence</span><span>↗</span></button><div class="privacy">◈ &nbsp; Analysis runs on your computer. Your data stays local.</div>
+    </form>
+    <div class="panel result-panel" aria-live="polite"><div class="panel-heading"><div><span class="icon-box result-icon">✳</span><div><h3>Analysis results</h3><p>Your sequence, in a new light.</p></div></div><span class="step-tag">OUTPUT / 02</span></div>
+      <div id="empty" class="empty-state"><div class="empty-visual"><div class="empty-ring"></div><div class="empty-core">✳</div><span class="float f1">A</span><span class="float f2">G</span><span class="float f3">T</span><span class="float f4">C</span></div><h3>Your results will appear here</h3><p>Every sequence has a story. Enter yours to uncover its patterns and composition.</p><span class="empty-foot">READY WHEN YOU ARE &nbsp; ↗</span></div>
+      <div id="results" hidden><div class="results-top"><div><span class="tiny-label">SEQUENCE LENGTH</span><strong id="length">0 <em>bases</em></strong></div><div class="gc-stat"><span class="tiny-label">GC CONTENT</span><strong id="gc">0%</strong></div></div><div class="divider"></div><div class="result-block"><div class="result-title"><h4>Base composition</h4><span>THE BUILDING BLOCKS</span></div><div id="composition" class="composition"></div><div id="legend" class="legend"></div></div><div class="result-block"><div class="result-title"><h4>Reverse complement</h4><button type="button" id="copy" class="copy">COPY ↗</button></div><div class="result-sequence" id="reverse"></div></div><div class="result-split"><div><div class="result-title"><h4>Pattern matches</h4><span>ZERO-BASED</span></div><p class="result-data" id="matches"></p></div><div><div class="result-title"><h4>Comparison cost</h4><span>POSITIONAL</span></div><p class="result-data" id="comparison"></p></div></div><div class="result-block"><div class="result-title"><h4>Frequent k-mers</h4><span>TOP 5</span></div><div id="kmers" class="kmer-list"></div></div></div>
+    </div></div>
+  </section>
+  <section id="methods" class="methods wrap"><div class="section-heading"><div><div class="eyebrow"><span class="number">02 /</span> BEHIND THE BASES</div><h2>Curiosity meets <span>code.</span></h2><p>Algorithms that bring your sequence to life.</p></div><span class="methods-note">SIMPLE INPUT. MEANINGFUL INSIGHT. ↗</span></div><div class="method-grid"><article><div class="method-top"><span>01</span><span>↗</span></div><div class="method-icon purple">⌘</div><h3>Pattern discovery</h3><p>KMP search finds where a pattern appears, even when matches overlap.</p><span>ALGORITHM / KMP</span></article><article><div class="method-top"><span>02</span><span>↗</span></div><div class="method-icon blue">▦</div><h3>Frequency, visualized</h3><p>Hash tables and a max heap reveal your most frequent k-mers.</p><span>DATA STRUCTURE / HASH + HEAP</span></article><article><div class="method-top"><span>03</span><span>↗</span></div><div class="method-icon pink">≋</div><h3>Compare sequences</h3><p>Compare bases at corresponding positions with a simple similarity cost.</p><span>METHOD / POSITIONAL COST</span></article></div></section>
+</main><footer class="wrap"><div class="brand footer-brand"><span class="brand-mark">✳</span><span>helix<span class="brand-light">lab</span><small>DNA STUDIO</small></span></div><p>Built with curiosity by Haswith Perumalla.</p><a href="#top">BACK TO TOP ↑</a></footer>
+</body></html>

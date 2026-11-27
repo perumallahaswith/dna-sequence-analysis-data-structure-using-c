@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+dna_bridge
+dna_bridge.exe
+.env
+.env.*
